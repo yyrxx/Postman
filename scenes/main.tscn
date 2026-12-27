@@ -1,23 +1,15 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://scenes/ghost.tscn" id="3_ghost"]
-[ext_resource type="Script" path="res://scripts/ghost_recorder.gd" id="4_recorder"]
-[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="5_touch"]
+[ext_resource type="PackedScene" path="res://levels/level_1.tscn" id="2_level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ghost.tscn" id="4_ghost"]
+[ext_resource type="Script" path="res://scripts/ghost_recorder.gd" id="5_recorder"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="6_touch"]
 
 [sub_resource type="SystemFont" id="SystemFont_hud"]
 font_names = PackedStringArray("Noto Sans Arabic", "Droid Sans Arabic", "sans-serif")
 subpixel_positioning = 0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(1280, 160)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
-size = Vector2(40, 900)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
-size = Vector2(220, 32)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -33,136 +25,29 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.18, 0.24, 0.32, 1)
 
-[node name="World" type="Node2D" parent="."]
-
-[node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(640, 640)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
-shape = SubResource("RectangleShape2D_ground")
-
-[node name="Visual" type="ColorRect" parent="World/Ground"]
-offset_left = -640.0
-offset_top = -80.0
-offset_right = 640.0
-offset_bottom = 80.0
-color = Color(0.28, 0.24, 0.22, 1)
-
-[node name="TopTrim" type="ColorRect" parent="World/Ground"]
-offset_left = -640.0
-offset_top = -80.0
-offset_right = 640.0
-offset_bottom = -68.0
-color = Color(0.51, 0.44, 0.36, 1)
-
-[node name="LeftWall" type="StaticBody2D" parent="World"]
-position = Vector2(-20, 360)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
-shape = SubResource("RectangleShape2D_wall")
-
-[node name="RightWall" type="StaticBody2D" parent="World"]
-position = Vector2(1300, 360)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
-shape = SubResource("RectangleShape2D_wall")
-
-[node name="Platform1" type="StaticBody2D" parent="World"]
-position = Vector2(460, 486)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform1"]
-shape = SubResource("RectangleShape2D_platform")
-
-[node name="Visual" type="ColorRect" parent="World/Platform1"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = 16.0
-color = Color(0.32, 0.29, 0.27, 1)
-
-[node name="TopTrim" type="ColorRect" parent="World/Platform1"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = -8.0
-color = Color(0.71, 0.56, 0.34, 1)
-
-[node name="Platform2" type="StaticBody2D" parent="World"]
-position = Vector2(740, 396)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform2"]
-shape = SubResource("RectangleShape2D_platform")
-
-[node name="Visual" type="ColorRect" parent="World/Platform2"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = 16.0
-color = Color(0.32, 0.29, 0.27, 1)
-
-[node name="TopTrim" type="ColorRect" parent="World/Platform2"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = -8.0
-color = Color(0.71, 0.56, 0.34, 1)
-
-[node name="Platform3" type="StaticBody2D" parent="World"]
-position = Vector2(1020, 306)
-collision_layer = 1
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform3"]
-shape = SubResource("RectangleShape2D_platform")
-
-[node name="Visual" type="ColorRect" parent="World/Platform3"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = 16.0
-color = Color(0.32, 0.29, 0.27, 1)
-
-[node name="TopTrim" type="ColorRect" parent="World/Platform3"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = -8.0
-color = Color(0.71, 0.56, 0.34, 1)
-
-[node name="SpawnPoint" type="Marker2D" parent="."]
-position = Vector2(180, 560)
+[node name="Level1" parent="." instance=ExtResource("2_level")]
 
 [node name="GhostRecorder" type="Node" parent="."]
-script = ExtResource("4_recorder")
+script = ExtResource("5_recorder")
 
-[node name="Ghost" parent="." instance=ExtResource("3_ghost")]
-position = Vector2(180, 560)
+[node name="Ghost" parent="." instance=ExtResource("4_ghost")]
+position = Vector2(110, 560)
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(180, 560)
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(110, 560)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 layer = 5
 
 [node name="HintLabel" type="Label" parent="HUD"]
 offset_left = 24.0
-offset_top = 20.0
-offset_right = 760.0
-offset_bottom = 64.0
+offset_top = 48.0
+offset_right = 820.0
+offset_bottom = 92.0
 theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 0.95)
 theme_override_fonts/font = SubResource("SystemFont_hud")
 theme_override_font_sizes/font_size = 22
-text = "المرحلة 3: تحرّك ثم اضغط «إعادة الزمن» لإنشاء الشبح"
+text = "اصعد إلى الزر الذهبي ثم اضغط «إعادة الزمن»!"
 text_direction = 2
 
-[node name="TouchControls" parent="." instance=ExtResource("5_touch")]
+[node name="TouchControls" parent="." instance=ExtResource("6_touch")]
