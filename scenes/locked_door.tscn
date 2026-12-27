@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/locked_door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(34, 120)
+
+[node name="LockedDoor" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Frame" type="ColorRect" parent="Visual"]
+offset_left = -17.0
+offset_top = -60.0
+offset_right = 17.0
+offset_bottom = 60.0
+color = Color(0.54, 0.28, 0.18, 1)
+
+[node name="Inner" type="ColorRect" parent="Visual"]
+offset_left = -12.0
+offset_top = -54.0
+offset_right = 12.0
+offset_bottom = 54.0
+color = Color(0.74, 0.36, 0.2, 1)
+
+[node name="BarLeft" type="ColorRect" parent="Visual"]
+offset_left = -8.0
+offset_top = -48.0
+offset_right = -4.0
+offset_bottom = 48.0
+color = Color(0.28, 0.16, 0.12, 1)
+
+[node name="BarRight" type="ColorRect" parent="Visual"]
+offset_left = 4.0
+offset_top = -48.0
+offset_right = 8.0
+offset_bottom = 48.0
+color = Color(0.28, 0.16, 0.12, 1)
+
+[node name="StatusLight" type="ColorRect" parent="Visual"]
+offset_left = -6.0
+offset_top = -10.0
+offset_right = 6.0
+offset_bottom = 2.0
+color = Color(0.94, 0.71, 0.16, 1)
