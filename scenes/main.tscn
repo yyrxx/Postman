@@ -5,25 +5,218 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/ghost.tscn" id="4_ghost"]
 [ext_resource type="Script" path="res://scripts/ghost_recorder.gd" id="5_recorder"]
-[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="6_touch"]
-
-[sub_resource type="SystemFont" id="SystemFont_hud"]
-font_names = PackedStringArray("Noto Sans Arabic", "Droid Sans Arabic", "sans-serif")
-subpixel_positioning = 0
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="7_touch"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="."]
-layer = -1
+layer = -2
 
-[node name="Sky" type="ColorRect" parent="BackgroundLayer"]
+[node name="SkyTop" type="ColorRect" parent="BackgroundLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.18, 0.24, 0.32, 1)
+color = Color(0.11, 0.16, 0.25, 1)
+
+[node name="SkyMid" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 150.0
+color = Color(0.18, 0.25, 0.36, 1)
+
+[node name="SkyWarm" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 310.0
+color = Color(0.38, 0.3, 0.36, 1)
+
+[node name="SkyHorizon" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 445.0
+color = Color(0.68, 0.43, 0.32, 1)
+
+[node name="SunHaloOuter" type="Polygon2D" parent="BackgroundLayer"]
+position = Vector2(1010, 420)
+color = Color(0.98, 0.72, 0.36, 0.14)
+polygon = PackedVector2Array(-150, 0, -130, -75, -75, -130, 0, -150, 75, -130, 130, -75, 150, 0, 130, 75, 75, 130, 0, 150, -75, 130, -130, 75)
+
+[node name="SunHaloInner" type="Polygon2D" parent="BackgroundLayer"]
+position = Vector2(1010, 420)
+color = Color(0.99, 0.82, 0.48, 0.28)
+polygon = PackedVector2Array(-92, 0, -80, -46, -46, -80, 0, -92, 46, -80, 80, -46, 92, 0, 80, 46, 46, 80, 0, 92, -46, 80, -80, 46)
+
+[node name="SunDisc" type="Polygon2D" parent="BackgroundLayer"]
+position = Vector2(1010, 420)
+color = Color(1, 0.91, 0.68, 0.92)
+polygon = PackedVector2Array(-54, 0, -47, -27, -27, -47, 0, -54, 27, -47, 47, -27, 54, 0, 47, 27, 27, 47, 0, 54, -27, 47, -47, 27)
+
+[node name="Stars" type="Node2D" parent="BackgroundLayer"]
+
+[node name="Star1" type="ColorRect" parent="BackgroundLayer/Stars"]
+offset_left = 140.0
+offset_top = 92.0
+offset_right = 144.0
+offset_bottom = 96.0
+color = Color(1, 0.96, 0.86, 0.72)
+
+[node name="Star2" type="ColorRect" parent="BackgroundLayer/Stars"]
+offset_left = 310.0
+offset_top = 128.0
+offset_right = 313.0
+offset_bottom = 131.0
+color = Color(1, 0.96, 0.86, 0.55)
+
+[node name="Star3" type="ColorRect" parent="BackgroundLayer/Stars"]
+offset_left = 510.0
+offset_top = 80.0
+offset_right = 514.0
+offset_bottom = 84.0
+color = Color(1, 0.96, 0.86, 0.65)
+
+[node name="Star4" type="ColorRect" parent="BackgroundLayer/Stars"]
+offset_left = 740.0
+offset_top = 110.0
+offset_right = 744.0
+offset_bottom = 114.0
+color = Color(1, 0.96, 0.86, 0.6)
+
+[node name="Star5" type="ColorRect" parent="BackgroundLayer/Stars"]
+offset_left = 1120.0
+offset_top = 96.0
+offset_right = 1124.0
+offset_bottom = 100.0
+color = Color(1, 0.96, 0.86, 0.7)
+
+[node name="Cloud1" type="ColorRect" parent="BackgroundLayer"]
+offset_left = 150.0
+offset_top = 185.0
+offset_right = 360.0
+offset_bottom = 205.0
+color = Color(0.95, 0.82, 0.72, 0.16)
+
+[node name="Cloud2" type="ColorRect" parent="BackgroundLayer"]
+offset_left = 680.0
+offset_top = 160.0
+offset_right = 880.0
+offset_bottom = 178.0
+color = Color(0.95, 0.82, 0.72, 0.14)
+
+[node name="CityFar" type="Node2D" parent="BackgroundLayer"]
+
+[node name="B1" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 0.0
+offset_top = 390.0
+offset_right = 150.0
+offset_bottom = 580.0
+color = Color(0.14, 0.16, 0.23, 0.85)
+
+[node name="B2" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 140.0
+offset_top = 340.0
+offset_right = 270.0
+offset_bottom = 580.0
+color = Color(0.16, 0.18, 0.25, 0.9)
+
+[node name="TowerRoof" type="Polygon2D" parent="BackgroundLayer/CityFar"]
+color = Color(0.16, 0.18, 0.25, 0.9)
+polygon = PackedVector2Array(290, 310, 330, 240, 370, 310)
+
+[node name="ClockTower" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 295.0
+offset_top = 310.0
+offset_right = 365.0
+offset_bottom = 580.0
+color = Color(0.16, 0.18, 0.25, 0.92)
+
+[node name="ClockFace" type="Polygon2D" parent="BackgroundLayer/CityFar"]
+position = Vector2(330, 355)
+color = Color(0.96, 0.86, 0.56, 0.78)
+polygon = PackedVector2Array(-18, 0, -13, -13, 0, -18, 13, -13, 18, 0, 13, 13, 0, 18, -13, 13)
+
+[node name="ClockHand" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 328.0
+offset_top = 342.0
+offset_right = 332.0
+offset_bottom = 357.0
+color = Color(0.16, 0.18, 0.25, 1)
+
+[node name="B3" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 400.0
+offset_top = 370.0
+offset_right = 560.0
+offset_bottom = 580.0
+color = Color(0.14, 0.16, 0.23, 0.85)
+
+[node name="B4" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 570.0
+offset_top = 415.0
+offset_right = 760.0
+offset_bottom = 580.0
+color = Color(0.13, 0.15, 0.21, 0.82)
+
+[node name="B5" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 780.0
+offset_top = 365.0
+offset_right = 910.0
+offset_bottom = 580.0
+color = Color(0.16, 0.17, 0.23, 0.84)
+
+[node name="B6" type="ColorRect" parent="BackgroundLayer/CityFar"]
+offset_left = 1060.0
+offset_top = 385.0
+offset_right = 1280.0
+offset_bottom = 580.0
+color = Color(0.14, 0.16, 0.22, 0.86)
+
+[node name="Windows" type="Node2D" parent="BackgroundLayer/CityFar"]
+
+[node name="W1" type="ColorRect" parent="BackgroundLayer/CityFar/Windows"]
+offset_left = 172.0
+offset_top = 378.0
+offset_right = 186.0
+offset_bottom = 398.0
+color = Color(0.98, 0.82, 0.44, 0.65)
+
+[node name="W2" type="ColorRect" parent="BackgroundLayer/CityFar/Windows"]
+offset_left = 212.0
+offset_top = 414.0
+offset_right = 226.0
+offset_bottom = 434.0
+color = Color(0.98, 0.82, 0.44, 0.52)
+
+[node name="W3" type="ColorRect" parent="BackgroundLayer/CityFar/Windows"]
+offset_left = 436.0
+offset_top = 410.0
+offset_right = 450.0
+offset_bottom = 430.0
+color = Color(0.98, 0.82, 0.44, 0.6)
+
+[node name="W4" type="ColorRect" parent="BackgroundLayer/CityFar/Windows"]
+offset_left = 496.0
+offset_top = 446.0
+offset_right = 510.0
+offset_bottom = 466.0
+color = Color(0.98, 0.82, 0.44, 0.45)
+
+[node name="W5" type="ColorRect" parent="BackgroundLayer/CityFar/Windows"]
+offset_left = 1120.0
+offset_top = 425.0
+offset_right = 1136.0
+offset_bottom = 445.0
+color = Color(0.98, 0.82, 0.44, 0.65)
+
+[node name="W6" type="ColorRect" parent="BackgroundLayer/CityFar/Windows"]
+offset_left = 1184.0
+offset_top = 455.0
+offset_right = 1200.0
+offset_bottom = 475.0
+color = Color(0.98, 0.82, 0.44, 0.55)
 
 [node name="Level1" parent="." instance=ExtResource("2_level")]
 
@@ -36,18 +229,6 @@ position = Vector2(110, 560)
 [node name="Player" parent="." instance=ExtResource("3_player")]
 position = Vector2(110, 560)
 
-[node name="HUD" type="CanvasLayer" parent="."]
-layer = 5
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
 
-[node name="HintLabel" type="Label" parent="HUD"]
-offset_left = 24.0
-offset_top = 48.0
-offset_right = 820.0
-offset_bottom = 92.0
-theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 0.95)
-theme_override_fonts/font = SubResource("SystemFont_hud")
-theme_override_font_sizes/font_size = 22
-text = "اصعد إلى الزر الذهبي ثم اضغط «إعادة الزمن»!"
-text_direction = 2
-
-[node name="TouchControls" parent="." instance=ExtResource("6_touch")]
+[node name="TouchControls" parent="." instance=ExtResource("7_touch")]
