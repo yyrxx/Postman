@@ -1,0 +1,193 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="1_touch"]
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Noto Sans Arabic", "Droid Sans Arabic", "sans-serif")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_move"]
+bg_color = Color(0.11, 0.15, 0.21, 0.72)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.89, 0.94, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jump"]
+bg_color = Color(0.82, 0.56, 0.12, 0.78)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.91, 0.68, 0.95)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rewind"]
+bg_color = Color(0.13, 0.44, 0.62, 0.75)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.51, 0.83, 0.98, 0.9)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_restart"]
+bg_color = Color(0.24, 0.18, 0.2, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.68, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_touch")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftCluster" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -132.0
+offset_right = 256.0
+offset_bottom = -28.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="LeftBtn" type="PanelContainer" parent="Root/LeftCluster"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_move")
+
+[node name="Label" type="Label" parent="Root/LeftCluster/LeftBtn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.96, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 24
+text = "يسار"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2
+
+[node name="RightBtn" type="PanelContainer" parent="Root/LeftCluster"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_move")
+
+[node name="Label" type="Label" parent="Root/LeftCluster/RightBtn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.96, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 24
+text = "يمين"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2
+
+[node name="RightCluster" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -262.0
+offset_top = -146.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="RewindBtn" type="PanelContainer" parent="Root/RightCluster"]
+custom_minimum_size = Vector2(98, 98)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rewind")
+
+[node name="Label" type="Label" parent="Root/RightCluster/RewindBtn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.98, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 19
+text = "إعادة
+الزمن"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2
+
+[node name="JumpBtn" type="PanelContainer" parent="Root/RightCluster"]
+custom_minimum_size = Vector2(118, 118)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jump")
+
+[node name="Label" type="Label" parent="Root/RightCluster/JumpBtn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.99, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 28
+text = "قفز"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2
+
+[node name="TopRightCluster" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 74.0
+grow_horizontal = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="RestartBtn" type="PanelContainer" parent="Root/TopRightCluster"]
+custom_minimum_size = Vector2(100, 54)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_restart")
+
+[node name="Label" type="Label" parent="Root/TopRightCluster/RestartBtn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_ui")
+theme_override_font_sizes/font_size = 20
+text = "إعادة"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_direction = 2
