@@ -1,8 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="3_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ghost.tscn" id="3_ghost"]
+[ext_resource type="Script" path="res://scripts/ghost_recorder.gd" id="4_recorder"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="5_touch"]
 
 [sub_resource type="SystemFont" id="SystemFont_hud"]
 font_names = PackedStringArray("Noto Sans Arabic", "Droid Sans Arabic", "sans-serif")
@@ -140,6 +142,12 @@ color = Color(0.71, 0.56, 0.34, 1)
 [node name="SpawnPoint" type="Marker2D" parent="."]
 position = Vector2(180, 560)
 
+[node name="GhostRecorder" type="Node" parent="."]
+script = ExtResource("4_recorder")
+
+[node name="Ghost" parent="." instance=ExtResource("3_ghost")]
+position = Vector2(180, 560)
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(180, 560)
 
@@ -149,12 +157,12 @@ layer = 5
 [node name="HintLabel" type="Label" parent="HUD"]
 offset_left = 24.0
 offset_top = 20.0
-offset_right = 620.0
+offset_right = 760.0
 offset_bottom = 64.0
-theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 0.9)
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 0.95)
 theme_override_fonts/font = SubResource("SystemFont_hud")
 theme_override_font_sizes/font_size = 22
-text = "المرحلة 2: اختبر الحركة والقفز والمنصات"
+text = "المرحلة 3: تحرّك ثم اضغط «إعادة الزمن» لإنشاء الشبح"
 text_direction = 2
 
-[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+[node name="TouchControls" parent="." instance=ExtResource("5_touch")]
