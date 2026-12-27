@@ -1,89 +1,160 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="3_touch"]
 
-[sub_resource type="SystemFont" id="SystemFont_ar"]
+[sub_resource type="SystemFont" id="SystemFont_hud"]
 font_names = PackedStringArray("Noto Sans Arabic", "Droid Sans Arabic", "sans-serif")
 subpixel_positioning = 0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-bg_color = Color(0.2, 0.26, 0.34, 0.96)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.94, 0.71, 0.16, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 160)
 
-[node name="Main" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(220, 32)
+
+[node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 1
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Sky" type="ColorRect" parent="BackgroundLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.16, 0.21, 0.28, 1)
+color = Color(0.18, 0.24, 0.32, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="World" type="Node2D" parent="."]
 
-[node name="Card" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(640, 260)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(640, 640)
+collision_layer = 1
+collision_mask = 0
 
-[node name="Margin" type="MarginContainer" parent="CenterContainer/Card"]
-layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 28
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
+shape = SubResource("RectangleShape2D_ground")
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
+[node name="Visual" type="ColorRect" parent="World/Ground"]
+offset_left = -640.0
+offset_top = -80.0
+offset_right = 640.0
+offset_bottom = 80.0
+color = Color(0.28, 0.24, 0.22, 1)
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.94, 0.89, 1)
-theme_override_fonts/font = SubResource("SystemFont_ar")
-theme_override_font_sizes/font_size = 42
-text = "ساعي البريد والوقت"
-horizontal_alignment = 1
+[node name="TopTrim" type="ColorRect" parent="World/Ground"]
+offset_left = -640.0
+offset_top = -80.0
+offset_right = 640.0
+offset_bottom = -68.0
+color = Color(0.51, 0.44, 0.36, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1300, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Platform1" type="StaticBody2D" parent="World"]
+position = Vector2(460, 486)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform1"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="ColorRect" parent="World/Platform1"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = 16.0
+color = Color(0.32, 0.29, 0.27, 1)
+
+[node name="TopTrim" type="ColorRect" parent="World/Platform1"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = -8.0
+color = Color(0.71, 0.56, 0.34, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="World"]
+position = Vector2(740, 396)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform2"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="ColorRect" parent="World/Platform2"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = 16.0
+color = Color(0.32, 0.29, 0.27, 1)
+
+[node name="TopTrim" type="ColorRect" parent="World/Platform2"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = -8.0
+color = Color(0.71, 0.56, 0.34, 1)
+
+[node name="Platform3" type="StaticBody2D" parent="World"]
+position = Vector2(1020, 306)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Platform3"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="ColorRect" parent="World/Platform3"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = 16.0
+color = Color(0.32, 0.29, 0.27, 1)
+
+[node name="TopTrim" type="ColorRect" parent="World/Platform3"]
+offset_left = -110.0
+offset_top = -16.0
+offset_right = 110.0
+offset_bottom = -8.0
+color = Color(0.71, 0.56, 0.34, 1)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(180, 560)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(180, 560)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="HintLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 620.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 0.9)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 22
+text = "المرحلة 2: اختبر الحركة والقفز والمنصات"
 text_direction = 2
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.71, 0.16, 1)
-theme_override_fonts/font = SubResource("SystemFont_ar")
-theme_override_font_sizes/font_size = 24
-text = "المرحلة 1: أساس المشروع وتصدير أندرويد جاهزان"
-horizontal_alignment = 1
-text_direction = 2
-
-[node name="InfoLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.84, 0.96, 1)
-theme_override_fonts/font = SubResource("SystemFont_ar")
-theme_override_font_sizes/font_size = 20
-text = "جارٍ فحص الشاشة..."
-horizontal_alignment = 1
-text_direction = 2
+[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
